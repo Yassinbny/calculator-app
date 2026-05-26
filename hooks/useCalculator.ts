@@ -23,10 +23,10 @@ export const useCalculator = () => {
     }
   }, [number, prevNumber]);
 
-  // useEffect(() => {
-  //   const subresult = calculateSubresult();
-  //   setPrevNumber(subresult);
-  // }, [formula]);
+  useEffect(() => {
+    const subresult = calculateSubresult();
+    setPrevNumber(subresult);
+  }, [formula]);
 
   const cleanNumber = () => {
     setNumber("0");
