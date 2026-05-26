@@ -15,7 +15,7 @@ const CalculatorApp = () => {
     toggleSign,
     buildNumber,
     doOperation,
-    calculateSubresult,
+    calculateResult,
   } = useCalculator();
 
   return (
@@ -164,9 +164,7 @@ const CalculatorApp = () => {
         />
 
         <CalculatorButton
-          onPress={() => {
-            calculateSubresult();
-          }}
+          onPress={calculateResult}
           color={Colors.orange}
           label="="
         />

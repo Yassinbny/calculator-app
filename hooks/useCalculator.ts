@@ -23,10 +23,10 @@ export const useCalculator = () => {
     }
   }, [number, prevNumber]);
 
-  useEffect(() => {
-    const subresult = calculateSubresult();
-    setPrevNumber(subresult);
-  }, [formula]);
+  // useEffect(() => {
+  //   const subresult = calculateSubresult();
+  //   setPrevNumber(subresult);
+  // }, [formula]);
 
   const cleanNumber = () => {
     setNumber("0");
@@ -52,6 +52,7 @@ export const useCalculator = () => {
     setNumber(number.slice(0, -1));
   };
   const setLastNumber = () => {
+    calculateResult();
     if (number.endsWith(".")) {
       setPrevNumber(number.slice(0, -1));
     }
@@ -84,6 +85,16 @@ export const useCalculator = () => {
     }
   };
 
+  const calculateResult = () => {
+    const subresult = calculateSubresult();
+    console.log(subresult);
+
+    setFormula(`${subresult}`);
+    setNumber(subresult);
+    lastOperation.current = null;
+    setPrevNumber("0");
+  };
+
   const buildNumber = (numberString: string) => {
     if (number.includes(".") && numberString === ".") return;
 
@@ -110,5 +121,6 @@ export const useCalculator = () => {
     deleteLastEntry,
     doOperation,
     calculateSubresult,
+    calculateResult,
   };
 };
